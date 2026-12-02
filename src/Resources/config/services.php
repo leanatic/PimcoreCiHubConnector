@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 use CIHub\Bundle\SimpleRESTAdapterBundle\Command\RebuildIndexCommand;
 use CIHub\Bundle\SimpleRESTAdapterBundle\Installer;
+use CIHub\Bundle\SimpleRESTAdapterBundle\Routing\CiHubConfigCondition;
 use CIHub\Bundle\SimpleRESTAdapterBundle\Services\ClassFieldProvider;
 use CIHub\Bundle\SimpleRESTAdapterBundle\Webpack\WebpackEntryPointProvider;
 use Pimcore\Bundle\StudioUiBundle\Webpack\WebpackEntryPointProviderInterface;
@@ -36,6 +37,9 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->tag('console.command');
 
     $services->set(ClassFieldProvider::class);
+
+    // Route condition of SimpleRestCompatibilityController (autoconfigured by its attribute)
+    $services->set(CiHubConfigCondition::class);
 
     $services->set(Installer::class)
         ->public()

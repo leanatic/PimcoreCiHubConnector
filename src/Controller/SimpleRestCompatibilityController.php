@@ -50,11 +50,14 @@ use Symfony\Component\Security\Core\Exception\AuthenticationException;
  * bundle (upload, versions, lock …) need a user token, as they act in the name of a Pimcore user.
  *
  * The routes take priority over the "/pimcore-datahub-webservices/simplerest/{config}" aliases of the other controllers.
+ * They match only "ciHub" configs (CiHubConfigCondition): Pimcore's DataHub Simple REST bundle, if installed, has the
+ * same URLs and answers for its own configs.
  */
 #[Route(
     path: '/pimcore-datahub-webservices/simplerest/{config}',
     name: 'datahub_rest_simple_rest_',
     requirements: ['config' => '[\w-]+'],
+    condition: "service('ci_hub_config').isCiHubConfig(params['config'])",
     priority: 10
 )]
 final class SimpleRestCompatibilityController extends FrontendController
